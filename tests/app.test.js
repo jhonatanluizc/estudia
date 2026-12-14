@@ -26,6 +26,15 @@ test("banco: cada tópico do edital tem questões e há o bastante para a prova 
   }
 });
 
+test("Conhecimentos Específicos tem pelo menos 2.000 questões únicas e cobre todos os tópicos", () => {
+  const questions = QUESTIONS.filter((question) => question.subjectId === "esp");
+  assert.ok(questions.length >= 2_000, `esperadas 2.000 questões, encontradas ${questions.length}`);
+  assert.equal(new Set(questions.map((question) => question.text)).size, questions.length, "há enunciados duplicados");
+  for (const topic of SUBJECTS.find((subject) => subject.id === "esp").topics) {
+    assert.ok(questions.filter((question) => question.topicId === topic.id).length >= 100, `${topic.id}: menos de 100 questões`);
+  }
+});
+
 test("prova completa tem 50 questões distribuídas por disciplina, sem repetição", () => {
   const questions = bank.pickFullExam();
   assert.equal(questions.length, EXAM.totalQuestions);

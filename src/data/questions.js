@@ -3,12 +3,13 @@ import { matematica } from "./questions.mat.js";
 import { raciocinio } from "./questions.rl.js";
 import { especificosInfra } from "./questions.esp.infra.js";
 import { especificosDev } from "./questions.esp.dev.js";
+import { especificosPool } from "./questions.esp.pool.js";
 
 const bySubject = {
   pt: portugues,
   mat: matematica,
   rl: raciocinio,
-  esp: [...especificosInfra, ...especificosDev],
+  esp: [...especificosInfra, ...especificosDev, ...especificosPool],
 };
 
 export const QUESTIONS = Object.entries(bySubject).flatMap(([subjectId, list]) =>
