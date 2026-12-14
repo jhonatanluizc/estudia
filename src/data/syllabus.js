@@ -1,0 +1,71 @@
+// Estrutura da prova: 50 questões em 180 minutos.
+export const EXAM = { totalQuestions: 50, durationMinutes: 180 };
+
+export const SUBJECTS = [
+  {
+    id: "pt",
+    name: "Língua Portuguesa",
+    examCount: 10,
+    topics: [
+      { id: "interpretacao", name: "Leitura e interpretação de textos" },
+      { id: "sinonimos", name: "Sinônimos e antônimos" },
+      { id: "sentido", name: "Sentido próprio e figurado" },
+      { id: "pontuacao", name: "Pontuação" },
+      { id: "classes", name: "Classes de palavras" },
+      { id: "concordancia", name: "Concordância verbal e nominal" },
+      { id: "regencia", name: "Regência verbal e nominal" },
+      { id: "colocacao", name: "Colocação pronominal" },
+      { id: "crase", name: "Crase" },
+    ],
+  },
+  {
+    id: "mat",
+    name: "Matemática",
+    examCount: 10,
+    topics: [
+      { id: "operacoes", name: "Operações com números racionais" },
+      { id: "mmc-mdc", name: "MMC e MDC" },
+      { id: "porcentagem", name: "Porcentagem" },
+      { id: "razao", name: "Razão e proporção" },
+      { id: "regra-tres", name: "Regra de três" },
+      { id: "equacoes", name: "Equações do 1º e 2º grau" },
+      { id: "sistemas", name: "Sistemas de equações do 1º grau" },
+      { id: "medidas", name: "Grandezas e medidas" },
+      { id: "tabelas", name: "Relação entre grandezas (tabelas e gráficos)" },
+      { id: "media", name: "Média aritmética simples" },
+      { id: "geometria", name: "Noções de geometria" },
+    ],
+  },
+  {
+    id: "rl",
+    name: "Raciocínio Lógico",
+    examCount: 5,
+    topics: [
+      { id: "relacoes", name: "Relações entre pessoas, lugares ou objetos" },
+      { id: "estruturas", name: "Estruturas lógicas e quantificadores" },
+      { id: "argumentacao", name: "Lógica de argumentação" },
+      { id: "sequencias", name: "Raciocínio sequencial" },
+    ],
+  },
+  {
+    id: "esp",
+    name: "Conhecimentos Específicos",
+    examCount: 25,
+    topics: [
+      { id: "so", name: "Sistemas operacionais" },
+      { id: "virtualizacao", name: "Virtualização, cloud e VMware" },
+      { id: "linux-windows", name: "Linux e Windows (administração)" },
+      { id: "containers", name: "Containers e Docker" },
+      { id: "kubernetes", name: "Kubernetes e microsserviços" },
+      { id: "devops", name: "DevOps (CI/CD)" },
+      { id: "algoritmos", name: "Algoritmos e estruturas de dados" },
+      { id: "poo", name: "Programação orientada a objetos" },
+      { id: "web", name: "Programação web, linguagens e web services" },
+      { id: "modelagem", name: "Modelagem UML, E-R e BPMN" },
+      { id: "itil", name: "Gestão de TI e ITIL v3" },
+      { id: "pmbok", name: "PMBOK 6ª edição" },
+      { id: "ageis", name: "Metodologias ágeis (Scrum e Kanban)" },
+      { id: "bd", name: "Bancos de dados" },
+    ],
+  },
+];

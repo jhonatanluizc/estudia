@@ -1,0 +1,17 @@
+{
+  "name": "estudia",
+  "version": "1.0.0",
+  "description": "Simulados de concurso (completo e modular) - web client-side MVVM",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --minify",
+    "watch:css": "tailwindcss -i ./src/styles/input.css -o ./src/styles/output.css --watch",
+    "start": "npx --yes serve . -l 5173",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

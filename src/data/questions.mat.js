@@ -1,0 +1,27 @@
+import { q } from "./questionFactory.js";
+
+export const matematica = [
+  q("operacoes", "Qual o valor de 3/4 + 1/6?", "11/12", ["4/10", "5/6", "13/12"], "MMC 12: 9/12 + 2/12 = 11/12."),
+  q("operacoes", "Qual o valor de 0,25 × 0,4?", "0,1", ["0,01", "1", "0,65"], "25 × 4 = 100, com três casas decimais: 0,100 = 0,1."),
+  q("operacoes", "O valor de √144 + 2³ é:", "20", ["14", "32", "26"], "12 + 8 = 20."),
+  q("mmc-mdc", "O MMC entre 12 e 18 é:", "36", ["6", "72", "54"], "12 = 2²·3 e 18 = 2·3²; MMC = 2²·3² = 36."),
+  q("mmc-mdc", "O MDC entre 48 e 60 é:", "12", ["6", "24", "240"], "48 = 2⁴·3 e 60 = 2²·3·5; MDC = 2²·3 = 12."),
+  q("mmc-mdc", "Dois sinais luminosos piscam a cada 12 e 15 minutos. Se piscaram juntos às 8h, voltarão a piscar juntos às:", "9h", ["8h30", "9h30", "10h"], "MMC(12, 15) = 60 minutos."),
+  q("porcentagem", "20% de 350 é igual a:", "70", ["60", "75", "85"], "0,20 × 350 = 70."),
+  q("porcentagem", "Um preço sofre aumento de 20% e, em seguida, desconto de 20%. Em relação ao preço original, o resultado final é:", "redução de 4%.", ["igual ao original.", "aumento de 4%.", "redução de 2%."], "1,2 × 0,8 = 0,96, ou seja, redução de 4%."),
+  q("razao", "A razão entre as idades de duas pessoas é 2:3 e a soma é 50 anos. A idade da mais nova é:", "20 anos", ["10 anos", "25 anos", "30 anos"], "2k + 3k = 50, k = 10; a mais nova tem 2k = 20."),
+  q("razao", "Na proporção x/6 = 10/15, o valor de x é:", "4", ["5", "9", "25"], "x = 6 × 10 / 15 = 4."),
+  q("regra-tres", "Três operários constroem um muro em 12 dias. Quatro operários, no mesmo ritmo, construirão em:", "9 dias", ["8 dias", "10 dias", "16 dias"], "Grandezas inversas: 3 × 12 = 4 × x, x = 9."),
+  q("regra-tres", "Seis máquinas, trabalhando 5 h/dia durante 8 dias, produzem 1.200 peças. Doze máquinas, 10 h/dia, durante 4 dias, produzirão:", "2.400 peças", ["1.200 peças", "3.600 peças", "4.800 peças"], "1.200 × (12/6) × (10/5) × (4/8) = 1.200 × 2 = 2.400."),
+  q("equacoes", "A solução da equação 3x − 7 = 11 é:", "x = 6", ["x = 4", "x = 18", "x = 3"], "3x = 18, logo x = 6."),
+  q("equacoes", "A soma das raízes da equação x² − 5x + 6 = 0 é:", "5", ["6", "−5", "1"], "As raízes são 2 e 3; soma = −b/a = 5."),
+  q("sistemas", "Se x + y = 10 e x − y = 2, o valor de x · y é:", "24", ["16", "20", "32"], "x = 6 e y = 4; produto = 24."),
+  q("sistemas", "2 ingressos de adulto e 3 de criança custam R$ 70; 1 de adulto e 2 de criança custam R$ 40. O ingresso de adulto custa:", "R$ 20", ["R$ 10", "R$ 25", "R$ 30"], "a = 40 − 2c; 80 − 4c + 3c = 70, c = 10 e a = 20."),
+  q("medidas", "Um reservatório com capacidade de 2,5 m³ comporta quantos litros?", "2.500 L", ["250 L", "25 L", "25.000 L"], "1 m³ = 1.000 L."),
+  q("tabelas", "Vendas de uma loja: janeiro = 120; fevereiro = 150; março = 180 unidades. O aumento percentual de janeiro para março foi de:", "50%", ["30%", "60%", "20%"], "(180 − 120) / 120 = 0,5."),
+  q("media", "A média aritmética simples de 6, 8, 10 e 12 é:", "9", ["8", "10", "36"], "(6 + 8 + 10 + 12) / 4 = 9."),
+  q("media", "A média de cinco números é 8. Que sexto número faz a média passar a ser 9?", "14", ["9", "10", "12"], "Soma atual 40; nova soma 54; sexto número = 14."),
+  q("geometria", "Em um triângulo retângulo com catetos 6 cm e 8 cm, a hipotenusa mede:", "10 cm", ["12 cm", "14 cm", "7 cm"], "Pitágoras: √(36 + 64) = 10."),
+  q("geometria", "O perímetro de um retângulo de lados 8 cm e 5 cm é:", "26 cm", ["13 cm", "40 cm", "30 cm"], "2 × (8 + 5) = 26."),
+  q("geometria", "Retas paralelas cortadas por transversais: AB = 4, BC = 6, DE = 10 e EF = x. Pelo teorema de Tales, x vale:", "15", ["12", "20", "8"], "AB/BC = DE/EF → 4/6 = 10/x → x = 15."),
+];
