@@ -2,7 +2,7 @@
 node_modules/
 
 # Gerado pelo CLI do Tailwind (npm run build:css)
-src/styles/output.css
+# src/styles/output.css
 
 # Logs
 npm-debug.log*
