@@ -3,6 +3,11 @@ import { formatClock, letter } from "../core/format.js";
 
 const OPTION_BASE = "flex w-full items-start gap-3 rounded-control border px-4 py-3 text-left text-sm transition-colors";
 
+function questionText(text) {
+  return text.split(/«([^»]+)»/g).map((part, index) =>
+    index % 2 ? h("strong", { class: "font-semibold" }, part) : part);
+}
+
 function optionClass(exam, index, optionIndex) {
   const chosen = exam.answers[index] === optionIndex;
   if (!exam.isFinished) {
@@ -69,7 +74,7 @@ function questionCard(exam) {
       !exam.isFinished && h("button", { class: "btn-ghost px-2 py-1", "data-action": "toggle-flag" },
         exam.flags[index] ? "Desmarcar revisão" : "Marcar para revisão")),
 
-    h("p", { class: "whitespace-pre-line leading-relaxed" }, question.text),
+    h("p", { class: "whitespace-pre-line leading-relaxed" }, questionText(question.text)),
 
     h("div", { class: "space-y-2", role: "group", "aria-label": "Alternativas" },
       question.options.map((text, optionIndex) => h("button", {
@@ -80,7 +85,7 @@ function questionCard(exam) {
         disabled: exam.isFinished || (exam.isTraining && exam.answers[index] !== null),
       },
         h("span", { class: "font-mono font-semibold" }, `${letter(optionIndex)})`),
-        h("span", {}, text)))),
+        h("span", {}, questionText(text))))),
 
     (exam.isFinished || (exam.isTraining && exam.answers[index] !== null)) && reviewBox(exam, index),
 
@@ -96,7 +101,7 @@ function reviewBox(exam, index) {
   return h("div", { class: "rounded-control bg-subtle p-4 text-sm" },
     h("p", { class: "font-semibold", role: exam.isTraining && !exam.isFinished ? "status" : null },
       `${label}${exam.isTraining && !exam.isFinished ? " " : " Gabarito: "}${exam.isTraining && !exam.isFinished ? `Resposta correta: ${letter(question.correct)}.` : ""}`),
-    h("p", { class: "mt-1 text-muted" }, question.explanation));
+    h("p", { class: "mt-1 text-muted" }, questionText(question.explanation)));
 }
 
 function palette(exam) {
