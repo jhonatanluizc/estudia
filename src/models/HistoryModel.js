@@ -17,6 +17,31 @@ export class HistoryModel {
     return this.list().find((entry) => entry.id === id) ?? null;
   }
 
+  learningInsights() {
+    const topics = new Map();
+    for (const entry of this.list()) {
+      if (entry.mode !== "training") continue;
+      for (const topic of entry.result?.topics ?? []) {
+        const attempted = topic.correct + topic.wrong;
+        if (!attempted) continue;
+        const key = `${topic.subjectId}/${topic.id}`;
+        const aggregate = topics.get(key) ?? { ...topic, total: 0, correct: 0 };
+        aggregate.total += attempted;
+        aggregate.correct += topic.correct;
+        topics.set(key, aggregate);
+      }
+    }
+
+    const byTopic = [...topics.values()].map((topic) => ({
+      ...topic,
+      percent: topic.total ? Math.round((topic.correct / topic.total) * 100) : 0,
+    }));
+    const focus = byTopic
+      .filter((topic) => topic.total >= 3)
+      .sort((a, b) => a.percent - b.percent || b.total - a.total)[0] ?? null;
+    return { topics: byTopic, focus };
+  }
+
   // Guarda o simulado finalizado completo para permitir revisão posterior.
   add(examData, result) {
     const entries = [{ ...examData, result }, ...this.list().filter((e) => e.id !== examData.id)];

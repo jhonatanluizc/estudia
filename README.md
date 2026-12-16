@@ -6,9 +6,10 @@ Aplicação web client-side para praticar simulados de concurso. O projeto usa J
 
 - **Simulado completo:** 50 questões em 180 minutos, distribuídas conforme a prova: 10 de Língua Portuguesa, 10 de Matemática, 5 de Raciocínio Lógico e 25 de Conhecimentos Específicos.
 - **Simulado personalizado:** seleção de disciplina, conteúdos, quantidade de questões e opção de usar cronômetro.
+- **Modo treino:** sem cronômetro, com feedback e explicação assim que cada resposta é escolhida. As respostas ficam salvas para retomar uma sessão interrompida.
 - **Navegação e revisão:** painel de questões, marcação para revisão, respostas alteráveis antes da finalização e gabarito comentado depois.
 - **Desempenho:** resultados gerais e por disciplina e conteúdo.
-- **Histórico local:** resultados e simulados em andamento são salvos no `localStorage` do navegador. O histórico mantém até 30 simulados.
+- **Histórico local:** resultados e simulados em andamento são salvos no `localStorage` do navegador. O histórico mantém até 30 sessões e recomenda conteúdos de treino com menor aproveitamento acumulado.
 - **Banco de Conhecimentos Específicos:** 2.375 questões distribuídas pelos 14 tópicos do edital. As questões são geradas a partir de conceitos, definições e cenários em diferentes formatos; algumas variações avaliam o mesmo conceito. Revise as respostas com materiais oficiais.
 
 Não há backend: os dados ficam no navegador utilizado e não são sincronizados entre dispositivos.

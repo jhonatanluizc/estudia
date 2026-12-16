@@ -6,10 +6,25 @@ export function renderConfig(state) {
 
   return h("section", { class: "mx-auto max-w-2xl space-y-5" },
     h("div", {},
-      h("h2", { class: "text-lg font-semibold" }, "Simulado personalizado"),
-      h("p", { class: "text-sm text-muted" }, "Filtre por disciplina e conteúdo e defina o tamanho do simulado.")),
+      h("h2", { class: "text-lg font-semibold" }, "Configurar prática"),
+      h("p", { class: "text-sm text-muted" }, "Escolha como praticar e filtre por disciplina, conteúdo e quantidade.")),
 
     h("div", { class: "card space-y-5" },
+      h("fieldset", { class: "space-y-2" },
+        h("legend", { class: "text-sm font-medium" }, "Modo de estudo"),
+        h("div", { class: "grid gap-2 sm:grid-cols-2" },
+          [["training", "Treino", "Sem cronômetro, com correção e explicação após cada resposta."],
+            ["simulated", "Simulado", "Responda tudo e confira o resultado ao finalizar."]].map(([mode, title, description]) =>
+            h("button", {
+              type: "button",
+              class: `rounded-control border p-3 text-left ${config.mode === mode ? "border-brand bg-brand-soft" : "border-line hover:bg-subtle"}`,
+              "data-action": "set-mode",
+              "data-mode": mode,
+              "aria-pressed": config.mode === mode,
+            },
+              h("span", { class: "block text-sm font-medium" }, title),
+              h("span", { class: "mt-1 block text-xs text-muted" }, description))))),
+
       h("div", { class: "space-y-1.5" },
         h("label", { class: "text-sm font-medium", for: "subject" }, "Disciplina"),
         h("select", { id: "subject", class: "field", "data-action": "set-subject" },
@@ -42,7 +57,7 @@ export function renderConfig(state) {
             value: config.count, disabled: unavailable, "data-action": "set-count",
           }),
           h("p", { class: "text-xs text-muted" }, `${config.available} disponíveis nos filtros atuais`)),
-        h("div", { class: "space-y-1.5" },
+        config.mode === "simulated" && h("div", { class: "space-y-1.5" },
           h("span", { class: "text-sm font-medium" }, "Tempo"),
           h("label", { class: "flex cursor-pointer items-center gap-2 text-sm" },
             h("input", { type: "checkbox", class: "accent-brand", "data-action": "set-timed", checked: config.timed }),
@@ -52,5 +67,6 @@ export function renderConfig(state) {
 
     h("div", { class: "flex justify-end gap-2" },
       h("button", { class: "btn-ghost", "data-action": "go-home" }, "Cancelar"),
-      h("button", { class: "btn-primary", "data-action": "start-custom", disabled: unavailable }, "Iniciar simulado")));
+      h("button", { class: "btn-primary", "data-action": "start-custom", disabled: unavailable },
+        config.mode === "training" ? "Começar treino" : "Iniciar simulado")));
 }

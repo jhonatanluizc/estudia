@@ -6,6 +6,11 @@ const OPTION_BASE = "flex w-full items-start gap-3 rounded-control border px-4 p
 function optionClass(exam, index, optionIndex) {
   const chosen = exam.answers[index] === optionIndex;
   if (!exam.isFinished) {
+    if (exam.isTraining && exam.answers[index] !== null) {
+      if (optionIndex === exam.questions[index].correct) return `${OPTION_BASE} border-success bg-success-soft`;
+      if (chosen) return `${OPTION_BASE} border-danger bg-danger-soft`;
+      return `${OPTION_BASE} border-line bg-surface`;
+    }
     return chosen
       ? `${OPTION_BASE} border-brand bg-brand-soft`
       : `${OPTION_BASE} border-line bg-surface hover:bg-subtle`;
@@ -25,6 +30,10 @@ function paletteClass(exam, index) {
     if (status === "correct") tone = "border-success bg-success-soft text-success";
     else if (status === "wrong") tone = "border-danger bg-danger-soft text-danger";
     else tone = "border-line bg-surface text-muted";
+  } else if (exam.isTraining && exam.answers[index] !== null) {
+    tone = exam.statusOf(index) === "correct"
+      ? "border-success bg-success-soft text-success"
+      : "border-danger bg-danger-soft text-danger";
   } else if (exam.answers[index] !== null) {
     tone = "border-brand bg-brand text-white";
   }
@@ -37,7 +46,7 @@ function header(exam) {
     h("div", {},
       h("h2", { class: "font-semibold" }, exam.title),
       h("p", { class: "text-sm text-muted" },
-        exam.isFinished ? "Revisão de gabarito" : `${exam.answeredCount}/${exam.questions.length} respondidas`)),
+        exam.isFinished ? "Revisão de gabarito" : `${exam.answeredCount}/${exam.questions.length} respondidas${exam.isTraining ? " · Treino" : ""}`)),
     h("div", { class: "flex items-center gap-3" },
       !exam.isFinished && remaining !== null &&
         h("span", { class: "font-mono text-lg font-semibold", "data-role": "timer", "aria-live": "off" }, formatClock(remaining)),
@@ -68,12 +77,12 @@ function questionCard(exam) {
         class: optionClass(exam, index, optionIndex),
         "data-action": "select-option",
         "data-index": optionIndex,
-        disabled: exam.isFinished,
+        disabled: exam.isFinished || (exam.isTraining && exam.answers[index] !== null),
       },
         h("span", { class: "font-mono font-semibold" }, `${letter(optionIndex)})`),
         h("span", {}, text)))),
 
-    exam.isFinished && reviewBox(exam, index),
+    (exam.isFinished || (exam.isTraining && exam.answers[index] !== null)) && reviewBox(exam, index),
 
     h("div", { class: "flex justify-between pt-2" },
       h("button", { class: "btn-secondary", "data-action": "prev", disabled: index === 0 }, "Anterior"),
@@ -85,7 +94,8 @@ function reviewBox(exam, index) {
   const status = exam.statusOf(index);
   const label = { correct: "Você acertou.", wrong: "Você errou.", blank: "Não respondida." }[status];
   return h("div", { class: "rounded-control bg-subtle p-4 text-sm" },
-    h("p", { class: "font-semibold" }, `${label} Gabarito: ${letter(question.correct)}`),
+    h("p", { class: "font-semibold", role: exam.isTraining && !exam.isFinished ? "status" : null },
+      `${label}${exam.isTraining && !exam.isFinished ? " " : " Gabarito: "}${exam.isTraining && !exam.isFinished ? `Resposta correta: ${letter(question.correct)}.` : ""}`),
     h("p", { class: "mt-1 text-muted" }, question.explanation));
 }
 

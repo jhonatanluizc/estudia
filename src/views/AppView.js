@@ -58,6 +58,7 @@ export class AppView {
       "open-history": () => vm.openHistory(),
       "start-full": () => vm.startFullExam(),
       "start-custom": () => vm.startCustomExam(),
+      "set-mode": (el) => vm.setMode(el.dataset.mode),
       "resume-active": () => vm.resumeActive(),
       "discard-active": () => confirm("Descartar o simulado em andamento?") && vm.discardActive(),
       "select-option": (el) => vm.selectOption(index(el)),

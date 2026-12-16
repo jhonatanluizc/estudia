@@ -54,6 +54,9 @@ export class ExamModel {
   get isTimed() {
     return this.#data.durationMs !== null;
   }
+  get isTraining() {
+    return this.#data.mode === "training";
+  }
   get answeredCount() {
     return this.#data.answers.filter((a) => a !== null).length;
   }
@@ -66,6 +69,7 @@ export class ExamModel {
   answer(index, option) {
     if (this.isFinished) return;
     const answers = this.#data.answers;
+    if (this.isTraining && answers[index] !== null) return;
     answers[index] = answers[index] === option ? null : option;
   }
 

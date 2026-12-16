@@ -27,10 +27,10 @@ export function renderHome(state) {
         h("button", { class: "btn-primary mt-5", "data-action": "start-full" }, "Iniciar simulado completo")),
 
       h("article", { class: "card flex flex-col" },
-        h("h2", { class: "text-lg font-semibold" }, "Simulado personalizado"),
+        h("h2", { class: "text-lg font-semibold" }, "Prática personalizada"),
         h("p", { class: "mt-1 text-sm text-muted" },
-          "Escolha a disciplina, os conteúdos específicos e a quantidade de questões."),
+          "Escolha entre treino com feedback imediato ou simulado e filtre disciplinas e conteúdos."),
         h("div", { class: "mt-auto flex flex-col gap-2 pt-5" },
-          h("button", { class: "btn-primary", "data-action": "open-config" }, "Montar simulado"),
+          h("button", { class: "btn-primary", "data-action": "open-config" }, "Configurar prática"),
           h("button", { class: "btn-secondary", "data-action": "open-history" }, "Ver histórico e desempenho")))));
 }

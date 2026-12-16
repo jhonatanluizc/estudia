@@ -12,7 +12,7 @@ export class AppViewModel extends EventEmitter {
   #resultReturn = "home";
   #confirmingFinish = false;
   #notice = null;
-  #config = { subjectId: "", topicIds: [], count: DEFAULT_COUNT, timed: true };
+  #config = { subjectId: "", topicIds: [], count: DEFAULT_COUNT, timed: true, mode: "simulated" };
 
   constructor(bank, history) {
     super();
@@ -34,6 +34,7 @@ export class AppViewModel extends EventEmitter {
       notice: this.#notice,
       config: this.configView,
       history: this.#history.list(),
+      learningInsights: this.#history.learningInsights(),
       active: this.#activeSummary(),
       fullExam: EXAM,
       subjects: this.#bank.subjects,
@@ -41,13 +42,14 @@ export class AppViewModel extends EventEmitter {
   }
 
   get configView() {
-    const { subjectId, topicIds, count, timed } = this.#config;
+    const { subjectId, topicIds, count, timed, mode } = this.#config;
     const available = this.#bank.count({ subjectId: subjectId || null, topicIds });
     const effective = Math.min(Math.max(count, 1), Math.max(available, 1));
     return {
       subjectId,
       topicIds,
       timed,
+      mode,
       count: effective,
       available,
       topics: subjectId ? this.#bank.topicsOf(subjectId) : [],
@@ -118,6 +120,12 @@ export class AppViewModel extends EventEmitter {
     this.#emit();
   }
 
+  setMode(mode) {
+    if (mode !== "training" && mode !== "simulated") return;
+    this.#config = { ...this.#config, mode };
+    this.#emit();
+  }
+
   // ---- Início de simulados ----
   startFullExam() {
     this.#begin({
@@ -129,7 +137,7 @@ export class AppViewModel extends EventEmitter {
   }
 
   startCustomExam() {
-    const { subjectId, topicIds, count, timed, available, durationMinutes } = this.configView;
+    const { subjectId, topicIds, count, timed, mode, available, durationMinutes } = this.configView;
     if (!available) {
       this.#notice = "Não há questões para os filtros selecionados.";
       this.#emit();
@@ -137,11 +145,15 @@ export class AppViewModel extends EventEmitter {
     }
     const subject = this.#bank.getSubject(subjectId);
     const questions = this.#bank.pick({ subjectId: subjectId || null, topicIds, count });
+    const baseTitle = this.#customTitle(subject, topicIds);
+    const title = mode === "training"
+      ? (subject ? `Treino: ${baseTitle}` : "Treino: todas as disciplinas")
+      : baseTitle;
     this.#begin({
-      title: this.#customTitle(subject, topicIds),
-      mode: "custom",
+      title,
+      mode: mode === "training" ? "training" : "custom",
       questions,
-      durationMinutes: timed ? durationMinutes : null,
+      durationMinutes: mode === "training" || !timed ? null : durationMinutes,
     });
   }
 

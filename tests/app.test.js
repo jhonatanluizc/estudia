@@ -5,6 +5,7 @@ import { QUESTIONS } from "../src/data/questions.js";
 import { QuestionBankModel } from "../src/models/QuestionBankModel.js";
 import { ExamModel } from "../src/models/ExamModel.js";
 import { HistoryModel } from "../src/models/HistoryModel.js";
+import { AppViewModel } from "../src/viewmodels/AppViewModel.js";
 
 const bank = new QuestionBankModel(SUBJECTS, QUESTIONS);
 
@@ -95,4 +96,54 @@ test("histórico persiste, limita entradas e guarda prova ativa", () => {
   assert.equal(history.loadActive().id, "a");
   history.clearActive();
   assert.equal(history.loadActive(), null);
+});
+
+test("modo treino não tem cronômetro, bloqueia resposta após feedback e salva a sessão", () => {
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const history = new HistoryModel(storage);
+  const vm = new AppViewModel(bank, history);
+  vm.init();
+  vm.setMode("training");
+  vm.startCustomExam();
+
+  const exam = vm.state.exam;
+  assert.equal(exam.isTraining, true);
+  assert.equal(exam.isTimed, false);
+  const correct = exam.questions[0].correct;
+  vm.selectOption(correct);
+  vm.selectOption((correct + 1) % exam.questions[0].options.length);
+  assert.equal(exam.answers[0], correct);
+  assert.equal(history.loadActive().answers[0], correct);
+
+  vm.confirmFinish();
+  assert.equal(history.list()[0].mode, "training");
+});
+
+test("histórico recomenda o conteúdo mais fraco após ao menos três respostas de treino", () => {
+  const store = new Map();
+  const storage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const history = new HistoryModel(storage);
+  history.add(
+    { id: "training-1", mode: "training" },
+    { topics: [
+      { id: "weak", subjectId: "mat", name: "Álgebra", total: 2, correct: 0, wrong: 2 },
+      { id: "strong", subjectId: "mat", name: "Geometria", total: 2, correct: 2, wrong: 0 },
+    ] },
+  );
+  history.add(
+    { id: "training-2", mode: "training" },
+    { topics: [
+      { id: "weak", subjectId: "mat", name: "Álgebra", total: 1, correct: 1, wrong: 0 },
+      { id: "skipped", subjectId: "mat", name: "Sem resposta", total: 4, correct: 0, wrong: 0 },
+    ] },
+  );
+  history.add(
+    { id: "simulated-1", mode: "custom" },
+    { topics: [{ id: "other", subjectId: "mat", name: "Outro", total: 5, correct: 0 }] },
+  );
+
+  assert.equal(history.learningInsights().focus.name, "Álgebra");
+  assert.equal(history.learningInsights().focus.percent, 33);
+  assert.equal(history.learningInsights().topics.some((topic) => topic.id === "skipped"), false);
 });
